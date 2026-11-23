@@ -95,3 +95,6 @@
         color:var(--text-dim);text-transform:uppercase;
         margin-bottom:5px;padding-inline-start:2px;
     }
+
+    /* Clock digits always read hours:minutes:seconds left→right, also in Arabic/Urdu UI */
+    .prayer-hero-countdown, #prayerHeroTime, .prayer-row .p-time, .prayer-row .p-iqama{direction:ltr;unicode-bidi:isolate}

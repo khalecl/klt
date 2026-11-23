@@ -1,12 +1,13 @@
 /* Khutbah Live Translator — sw.js (v5.1)
    Network-first for the app's own files, cache fallback when offline.
    Translation APIs and other sites are never cached. */
-const CACHE = 'klt-shell-v16';
+const CACHE = 'klt-shell-v17';
+const KEEP = ['klt-quran-audio'];   // user downloads — never deleted on update
 
 self.addEventListener('install', function (e) { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
     e.waitUntil(caches.keys().then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+        return Promise.all(keys.filter(function (k) { return k !== CACHE && KEEP.indexOf(k) < 0; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); }));
 });
 

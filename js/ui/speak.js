@@ -34,14 +34,18 @@ const MALE = ['david', 'mark', 'george', 'james', 'richard', 'ravi', 'naayf', 'h
 
 function synth() { return ('speechSynthesis' in window) ? window.speechSynthesis : null; }
 
-function loadVoices() {
+// notify=true only from the browser's voiceschanged event: voicesFor() also calls
+// this, and notifying from there re-entered fillVoiceSelect → endless recursion
+// whenever the device had no voices yet (Chrome returns [] at first).
+function loadVoices(notify) {
     const s = synth(); if (!s) return;
     voicesCache = s.getVoices() || [];
-    try { window.dispatchEvent(new CustomEvent('khutbah:voices-changed')); } catch (e) {}
+    if (notify === true) { try { window.dispatchEvent(new CustomEvent('khutbah:voices-changed')); } catch (e) {} }
 }
 if (synth()) {
     loadVoices();
-    try { synth().addEventListener('voiceschanged', loadVoices); } catch (e) { synth().onvoiceschanged = loadVoices; }
+    const onVc = () => loadVoices(true);
+    try { synth().addEventListener('voiceschanged', onVc); } catch (e) { synth().onvoiceschanged = onVc; }
 }
 
 function has(list, v) {

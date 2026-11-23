@@ -362,29 +362,9 @@
                     <button class="qa-speed" id="qaSpeedBtn" onclick="qaCycleSpeed()" title="Playback Speed">1×</button>
                     <div class="qa-reciter-field">
                         <label class="qa-reciter-label" for="qaReciterSelect" data-i18n="qLabelReciter">Reciter</label>
-                    <select class="qa-reciter-select" id="qaReciterSelect" onchange="qaChangeReciter()" aria-label="Reciter">
-                        <option value="ar.alafasy">Mishary Alafasy</option>
-                        <option value="ar.abdulbasitmurattal">AbdulBasit (Murattal)</option>
-                        <option value="ar.hudhaify">Hudhaify</option>
-                        <option value="ar.minshawi">Minshawi</option>
-                        <option value="ar.abdurrahmaansudais">As-Sudais</option>
-                        <option value="ar.saaborehman">Saad Al-Ghamdi</option>
-                        <option value="ar.maaborehman">Maher Al-Muaiqly</option>
-                        <option value="ar.abdullahbasfar">Abdullah Basfar</option>
-                        <option value="ar.abdulsamad">Abdul Samad</option>
-                        <option value="ar.shaatree">Abu Bakr Ash-Shaatree</option>
-                        <option value="ar.ahmedajamy">Ahmed ibn Ali al-Ajamy</option>
-                        <option value="ar.hanirifai">Hani Rifai</option>
-                        <option value="ar.husary">Husary</option>
-                        <option value="ar.husarymujawwad">Husary (Mujawwad)</option>
-                        <option value="ar.ibrahimakhbar">Ibrahim Akhdar</option>
-                        <option value="ar.minshawimujawwad">Minshawy (Mujawwad)</option>
-                        <option value="ar.muhammadayyoub">Muhammad Ayyoub</option>
-                        <option value="ar.muhammadjibreel">Muhammad Jibreel</option>
-                        <option value="ar.saoodshuraym">Saood bin Ibraaheem Ash-Shuraym</option>
-                        <option value="ar.parhizgar">Parhizgar</option>
-                        <option value="ar.aymanswoaid">Ayman Sowaid</option>
-                    </select>
+                    <div class="qa-reciter-row"><select class="qa-reciter-select" id="qaReciterSelect" onchange="qaChangeReciter()" aria-label="Reciter">
+                        <option value="Alafasy_64kbps">Mishary Alafasy</option>
+                    </select><button type="button" class="qa-dl-btn" id="qaDlBtn" onclick="qdlOpen()" title="Download for offline" aria-label="Download for offline">⬇</button></div>
                     </div>
                 </div>
                 <!-- Floating audio controls - shows when scrolling -->
@@ -636,6 +616,32 @@
 <!-- Modular application. app.js is the single entry point; it imports the
      core, feature and UI modules in dependency order. No build step. -->
 <script type="module" src="js/app.js"></script>
+
+    <!-- Quran offline downloads panel (js/quran/downloads-ui.js) -->
+    <div class="qdl-overlay" id="qdlPanel" onclick="if(event.target===this)qdlClose()">
+        <div class="qdl-sheet" role="dialog" aria-label="Offline recitations">
+            <div class="qdl-head"><span>📥 Offline recitations</span><button type="button" class="qdl-x" onclick="qdlClose()" aria-label="Close">✕</button></div>
+            <label class="qdl-label" for="qdlReciter">Reciter</label>
+            <select id="qdlReciter" class="qa-reciter-select qdl-select" onchange="qdlPick()"></select>
+            <div class="qdl-card">
+                <div class="qdl-count" id="qdlCount">0 / 114 surahs downloaded</div>
+                <div class="qdl-bar"><div class="qdl-bar-fill" id="qdlBarFill"></div></div>
+                <div class="qdl-progress" id="qdlProgress" hidden>
+                    <div class="qdl-progress-text" id="qdlProgressText"></div>
+                    <div class="qdl-bar thin"><div class="qdl-bar-fill" id="qdlProgressFill"></div></div>
+                </div>
+                <div class="qdl-actions">
+                    <button type="button" class="qdl-btn" id="qdlSurahBtn" onclick="qdlDownloadSurah()">⬇ This surah</button>
+                    <button type="button" class="qdl-btn primary" id="qdlAllBtn" onclick="qdlDownloadAll()">⬇ Whole Quran</button>
+                    <button type="button" class="qdl-btn" id="qdlCancelBtn" onclick="cancelDownload()" hidden>■ Cancel</button>
+                    <button type="button" class="qdl-btn danger" id="qdlDeleteBtn" onclick="qdlDelete()" hidden>🗑 Delete</button>
+                </div>
+            </div>
+            <div class="qdl-sub">Downloaded</div>
+            <div class="qdl-list" id="qdlList"></div>
+            <div class="qdl-storage" id="qdlStorage"></div>
+        </div>
+    </div>
 <script>
   /* v5.1: offline app shell */
   if ('serviceWorker' in navigator) {

@@ -52,7 +52,9 @@ import './translator/translator.js';
 
 // ── features ────────────────────────────────────────────────────────
 import './quran/quran.js';
+import './quran/reciters.js';
 import './quran/audio.js';
+import './quran/downloads-ui.js';
 import './dua/duas.js';
 import './prayer/prayer.js';
 import './prayer/qibla.js';
